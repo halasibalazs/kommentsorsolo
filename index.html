@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sorsoló">
+<meta name="theme-color" content="#090913">
+<title>Kommentsorsoló</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090913;--cyan:#26f5ed;--pink:#ff2b66;--purple:#8040fa;--gold:#ffd14d;--ink:#fff;--dim:rgba(255,255,255,.6);--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);
+--grad:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));--goldgrad:linear-gradient(180deg,#ffed99,var(--gold),#ff9933)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip}
+body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+.bg i{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(110px);opacity:.5;animation:float 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:var(--purple);left:-80px;top:-120px}
+.bg i:nth-child(2){background:var(--pink);right:-120px;bottom:-60px;opacity:.35;animation-duration:27s}
+.bg i:nth-child(3){background:var(--cyan);left:30%;top:40%;opacity:.22;animation-duration:31s}
+@keyframes float{to{transform:translate(120px,160px) scale(1.15)}}
+main{max-width:640px;margin:0 auto;padding:18px 18px 60px}
+header{display:flex;align-items:center;gap:10px;padding:6px 0 14px}
+header h1{flex:1;margin:0;font-size:22px;font-weight:900}
+.icon{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:#fff;display:grid;place-items:center;cursor:pointer}
+.icon svg{width:22px;height:22px}
+.hero{text-align:center;padding:12px 0 22px}
+.hero h2{margin:0;font-size:40px;line-height:1.05;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:10px auto 0;color:var(--dim);max-width:34ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:16px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.card h3{margin:0 0 10px;font-size:17px;font-weight:800}
+label.f{display:block;font-size:14px;color:var(--dim);margin:12px 0 6px}
+input[type=text],input[type=password],input[type=search],textarea,select{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:13px 14px;outline:none}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(38,245,237,.2)}
+.row{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row span{flex:1}
+.row small{display:block;color:var(--dim);font-size:13px}
+.sw{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;cursor:pointer;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
+.sw:checked{background:var(--purple)}.sw:checked::after{left:23px}
+.sw:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+button{font:inherit;cursor:pointer;border:0;color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:99px;font-size:17px;font-weight:900;background:var(--grad);box-shadow:0 8px 28px rgba(128,64,250,.5);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5}
+.btn.gold{background:var(--goldgrad);color:#2a1700;box-shadow:0 8px 28px rgba(255,180,60,.45)}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:99px;font-size:15px;font-weight:800;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);margin-top:12px}
+.btn2:active{background:rgba(255,255,255,.18)}
+.err{color:var(--pink);font-weight:700;margin:12px 0 0}
+.note{color:var(--dim);font-size:14px}
+.note a{color:var(--cyan)}
+.banner{border-color:rgba(255,209,77,.4);background:rgba(255,209,77,.08)}
+.status{display:flex;align-items:center;gap:12px;font-weight:800}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:var(--cyan);animation:r .8s linear infinite;flex:none}
+@keyframes r{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+/* avatar */
+.av{border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;color:#fff;overflow:hidden;position:relative}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* participants */
+.plist{display:grid;gap:8px;margin-top:12px}
+@media(min-width:700px){.plist{grid-template-columns:1fr 1fr}}
+.p{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line);cursor:pointer;text-align:left;width:100%}
+.p b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p small{display:block;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p.out{opacity:.35}.p.out b{text-decoration:line-through}
+.stats{display:flex;gap:10px;margin-bottom:12px}
+.stats div{flex:1;text-align:center;padding:12px 6px;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.stats strong{display:block;font-size:28px;font-weight:900;line-height:1.1}
+.stats span{font-size:13px;color:var(--dim)}
+/* reel */
+.stage{position:relative;padding-top:6px}
+.reel{position:relative;height:calc(var(--rh)*5);border-radius:30px;background:rgba(0,0,0,.4);border:1px solid var(--line);overflow:hidden;--rh:84px}
+.strip{position:absolute;left:0;right:0;top:0;will-change:transform;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.rr{height:var(--rh);display:flex;align-items:center;gap:14px;padding:0 26px;transform-origin:center}
+.rr b{display:block;font-size:calc(var(--rh)*.27);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr small{display:block;font-size:calc(var(--rh)*.165);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr .av{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.rr.win b{color:var(--gold)}.rr.win .av{box-shadow:0 0 0 3px var(--gold)}
+.frame{position:absolute;left:8px;right:8px;top:calc(var(--rh)*2 - 5px);height:calc(var(--rh) + 10px);border-radius:22px;pointer-events:none;background:rgba(255,255,255,.05);box-shadow:0 0 14px rgba(38,245,237,.55),0 0 30px rgba(255,43,102,.35)}
+.frame i{position:absolute;inset:0;border-radius:inherit;padding:3px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.frame.glow{background:rgba(255,255,255,.1);box-shadow:0 0 18px rgba(255,209,77,.8),0 0 40px rgba(255,150,50,.5)}
+.frame.glow i{padding:4px;background:var(--goldgrad)}
+.frame::before,.frame::after{content:"";position:absolute;top:50%;width:0;height:0;border-top:13px solid transparent;border-bottom:13px solid transparent;transform:translateY(-50%)}
+.frame::before{left:-14px;border-left:16px solid var(--cyan);filter:drop-shadow(0 0 6px var(--cyan))}
+.frame::after{right:-14px;border-right:16px solid var(--pink);filter:drop-shadow(0 0 6px var(--pink))}
+.count{position:absolute;inset:0;display:grid;place-items:center;font-size:160px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;z-index:3;text-shadow:none}
+.count.pop{animation:pop .85s ease-out}
+@keyframes pop{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:.0}}
+.pool{text-align:center;color:var(--dim);margin:14px 0}
+/* winner */
+.winner{text-align:center;padding:10px 0 4px}
+.winner .ring{width:190px;height:190px;margin:8px auto 16px;border-radius:50%;padding:7px;position:relative}
+.winner .ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--cyan),var(--purple),var(--pink),var(--gold),var(--cyan));animation:r 3s linear infinite;filter:drop-shadow(0 0 18px rgba(255,209,77,.6))}
+.winner .ring .av{position:relative;width:100%;height:100%;font-size:60px;border:5px solid var(--bg)}
+.winner .tag{font-size:14px;font-weight:900;letter-spacing:.02em;color:var(--gold)}
+.winner h2{margin:2px 0 8px;font-size:clamp(28px,8vw,44px);line-height:1.1;font-weight:900;overflow-wrap:anywhere}
+.winner q{display:block;color:var(--dim);font-style:italic;max-width:36ch;margin:0 auto 18px;overflow-wrap:anywhere}
+.winner.in{animation:rise .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes rise{from{transform:scale(.6) translateY(30px);opacity:0}}
+video{width:100%;max-height:70vh;border-radius:20px;background:#000;display:block}
+.vbox{margin-top:16px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+/* history */
+.h{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.h:first-child{border-top:0}
+.h div{flex:1}.h b{display:block}.h small{color:var(--dim);font-size:13px;display:block;overflow-wrap:anywhere}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:800}
+@media(prefers-reduced-motion:reduce){.bg i,.winner .ring::before{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<canvas id="confetti"></canvas>
+<main>
+
+<!-- KEZDŐLAP -->
+<section id="v-home">
+  <header>
+    <h1>Kommentsorsoló</h1>
+    <button class="icon" id="go-history" aria-label="Előzmények"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></button>
+    <button class="icon" id="go-settings" aria-label="Beállítások"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </header>
+  <div class="hero">
+    <h2>Ki nyeri a játékot?</h2>
+    <p>Másold be a TikTok videó linkjét, és kisorsolunk egy nyertest a kommentelők közül.</p>
+  </div>
+
+  <div class="card banner" id="token-banner">
+    <h3>Apify token szükséges</h3>
+    <p class="note" style="margin:0">A kommentek lekéréséhez add meg az Apify API tokenedet a beállításokban. Token nélkül a demó móddal is kipróbálhatod.</p>
+    <button class="btn2" id="banner-settings">Token megadása</button>
+  </div>
+
+  <div class="card">
+    <h3>TikTok videó linkje</h3>
+    <textarea id="link" placeholder="https://www.tiktok.com/@nev/video/123…" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+    <button class="btn2" id="paste">Beillesztés a vágólapról</button>
+  </div>
+
+  <div class="card">
+    <h3>Szabályok</h3>
+    <label class="row"><span>Egy felhasználó csak egyszer<small>több komment nem ad több esélyt</small></span><input type="checkbox" class="sw" id="r-unique"></label>
+    <label class="row"><span>A videó készítője kimarad</span><input type="checkbox" class="sw" id="r-owner"></label>
+    <label class="row"><span>Válaszkommentek is számítanak</span><input type="checkbox" class="sw" id="r-replies"></label>
+    <label class="f" for="r-keyword">Kötelező kulcsszó (nem kötelező)</label>
+    <input type="text" id="r-keyword" placeholder="pl. játszom" autocapitalize="off">
+    <label class="f" for="r-excluded">Kizárt felhasználók (vesszővel elválasztva)</label>
+    <input type="text" id="r-excluded" placeholder="pl. barat1, barat2" autocapitalize="off" autocorrect="off">
+    <label class="f" for="r-max">Legfeljebb ennyi kommentet kérjen le</label>
+    <select id="r-max"><option>100</option><option>250</option><option>500</option><option>1000</option><option>2000</option><option>5000</option></select>
+  </div>
+
+  <div class="card hidden" id="loading">
+    <div class="status"><div class="spin"></div><span id="status-text">Indul…</span></div>
+    <a class="note hidden" id="run-link" target="_blank" rel="noopener" style="display:block;margin-top:10px;color:var(--cyan)">Futás megnyitása az Apify-on ›</a>
+    <button class="btn2" id="cancel">Megszakítás</button>
+  </div>
+  <p class="err hidden" id="home-err"></p>
+
+  <button class="btn" id="fetch">Kommentelők lekérése</button>
+  <button class="btn2" id="demo">Kipróbálás demó résztvevőkkel</button>
+</section>
+
+<!-- BEÁLLÍTÁSOK -->
+<section id="v-settings" class="hidden">
+  <header><button class="back" data-back>‹ Vissza</button><h1 style="text-align:right">Beállítások</h1></header>
+  <div class="card">
+    <h3>Apify API token</h3>
+    <p class="note">A kommenteket az Apify <i>TikTok Comments Scraper</i> szolgáltatása kéri le. A tokent itt találod: <a href="https://console.apify.com/settings/integrations" target="_blank" rel="noopener">console.apify.com › Settings › API &amp; Integrations</a>. Csak ezen a telefonon, a böngészőben tárolódik.</p>
+    <input type="password" id="token" placeholder="apify_api_…" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button class="btn2" id="save-token">Mentés és ellenőrzés</button>
+    <p class="note" id="token-msg"></p>
+  </div>
+  <div class="card">
+    <h3>Videó a sorsolásról</h3>
+    <label class="row"><span>Videó készítése<small>A visszaszámlálásról, a pörgetésről és a nyertesről hanggal együtt álló videó készül, amit elmenthetsz és megoszthatsz.</small></span><input type="checkbox" class="sw" id="rec-on"></label>
+    <p class="note hidden" id="rec-support" style="margin:8px 0 0">Ez a böngésző nem tud videót készíteni. Használd az iPhone képernyőfelvételét a Vezérlőközpontból.</p>
+  </div>
+</section>
+
+<!-- RÉSZTVEVŐK -->
+<section id="v-participants" class="hidden">
+  <header><button class="back" data-back>‹ Vissza</button><h1 style="text-align:right">Résztvevők</h1></header>
+  <div class="stats">
+    <div><strong id="s-count">0</strong><span>résztvevő</span></div>
+    <div><strong id="s-comments">0</strong><span>komment</span></div>
+    <div><strong id="s-out">0</strong><span>kizárva</span></div>
+  </div>
+  <p class="note hidden" id="demo-note">Demó mód: kitalált résztvevők.</p>
+  <button class="btn gold" id="to-draw">Sorsolás indítása</button>
+  <div class="card" style="margin-top:16px">
+    <input type="search" id="search" placeholder="Keresés név vagy komment alapján">
+    <p class="note" style="margin:8px 0 0">Koppints valakire, hogy kizárd a sorsolásból (vagy visszavedd).</p>
+    <div class="plist" id="plist"></div>
+  </div>
+</section>
+
+<!-- SORSOLÁS -->
+<section id="v-draw" class="hidden">
+  <header><button class="back" data-back id="draw-back">‹ Vissza</button><h1 style="text-align:right">Sorsolás</h1></header>
+  <div class="stage">
+    <div class="reel" id="reel"><div class="strip" id="strip"></div><div class="frame" id="frame"><i></i></div></div>
+    <div class="count hidden" id="count"></div>
+  </div>
+  <p class="pool" id="pool"></p>
+  <div id="winner" class="winner hidden"></div>
+  <div id="draw-actions">
+    <button class="btn" id="spin">Pörgetés!</button>
+  </div>
+  <p class="pool hidden" id="rec-status"></p>
+  <div id="after" class="hidden">
+    <div class="card vbox hidden" id="vidbox">
+      <h3>Videó a sorsolásról</h3>
+      <video id="vid" controls playsinline></video>
+      <button class="btn2" id="save-vid">Videó mentése / megosztása</button>
+      <p class="note" id="vid-note" style="margin:8px 0 0"></p>
+    </div>
+    <button class="btn" id="redraw">Pótnyertes sorsolása</button>
+    <button class="btn2" id="copy-win">Nyertes másolása</button>
+    <button class="btn2" id="new-draw">Új sorsolás</button>
+  </div>
+</section>
+
+<!-- ELŐZMÉNYEK -->
+<section id="v-history" class="hidden">
+  <header><button class="back" data-back>‹ Vissza</button><h1 style="text-align:right">Előzmények</h1></header>
+  <div class="card hidden" id="hplayer"><video id="hvid" controls playsinline></video><button class="btn2" id="hsave">Videó mentése / megosztása</button><p class="note" id="hnote" style="margin:8px 0 0"></p></div>
+  <div class="card"><div id="hlist"></div></div>
+  <button class="btn2" id="clear-history">Előzmények törlése</button>
+</section>
+
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch{ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch{} }
+};
+
+/* ---------- Nézetek ---------- */
+const views = ['home','settings','participants','draw','history'];
+let stack = ['home'];
+function show(v, push = true){
+  if (push && stack[stack.length-1] !== v) stack.push(v);
+  views.forEach(n => $('v-'+n).classList.toggle('hidden', n !== v));
+  scrollTo(0,0);
+  if (v === 'history') renderHistory();
+  if (v === 'home') updateBanner();
+}
+function back(){ if (spinning) return; stack.pop(); show(stack[stack.length-1] || 'home', false); }
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = back);
+
+/* ---------- Szabályok ---------- */
+const defRules = {unique:true, owner:true, replies:false, keyword:'', excluded:'', max:500};
+let rules = Object.assign({}, defRules, store.get('rules', {}));
+const rmap = {unique:'r-unique', owner:'r-owner', replies:'r-replies', keyword:'r-keyword', excluded:'r-excluded', max:'r-max'};
+for (const [k,id] of Object.entries(rmap)){
+  const el = $(id);
+  if (el.type === 'checkbox') el.checked = rules[k]; else el.value = rules[k];
+  el.addEventListener('change', () => { rules[k] = el.type === 'checkbox' ? el.checked : (k === 'max' ? +el.value : el.value); store.set('rules', rules); });
+  el.addEventListener('input', () => { if (el.type !== 'checkbox' && k !== 'max'){ rules[k] = el.value; store.set('rules', rules); } });
+}
+
+/* ---------- Token ---------- */
+let token = store.get('apifyToken', '');
+$('token').value = token;
+function updateBanner(){ $('token-banner').classList.toggle('hidden', !!token); }
+updateBanner();
+$('go-settings').onclick = $('banner-settings').onclick = () => show('settings');
+$('go-history').onclick = () => show('history');
+$('save-token').onclick = async () => {
+  token = $('token').value.trim();
+  store.set('apifyToken', token);
+  if (!token){ $('token-msg').textContent = 'Token törölve.'; return; }
+  $('token-msg').textContent = 'Ellenőrzés…';
+  try{
+    const me = await apify('users/me');
+    $('token-msg').textContent = '✓ Rendben, bejelentkezve: ' + (me.data?.username || 'ismeretlen');
+  }catch(e){ $('token-msg').textContent = e.message; }
+};
+
+/* ---------- Apify ---------- */
+const API = 'https://api.apify.com/v2/';
+const ACTOR = 'clockworks~tiktok-comments-scraper';
+async function apify(path, {method='GET', body, signal} = {}){
+  let res;
+  try{
+    res = await fetch(API + path, {method, signal, headers: Object.assign({Authorization:'Bearer '+token}, body ? {'Content-Type':'application/json'} : {}), body: body ? JSON.stringify(body) : undefined});
+  }catch(e){
+    if (e.name === 'AbortError') throw e;
+    throw new Error('Nem sikerült elérni az Apify-t. Van internet?');
+  }
+  const data = await res.json().catch(() => null);
+  if (!res.ok){
+    const msg = data?.error?.message;
+    if (res.status === 401) throw new Error('Érvénytelen Apify token. Ellenőrizd a beállításokban.');
+    if (res.status === 402 || res.status === 403) throw new Error('Az Apify fiókodban nincs elég keret ehhez a lekéréshez. (' + (msg || 'HTTP ' + res.status) + ')');
+    throw new Error('Apify hiba (HTTP ' + res.status + '): ' + (msg || 'ismeretlen hiba'));
+  }
+  return data;
+}
+
+function extractLink(text){
+  const m = String(text).match(/https?:\/\/[^\s"'<>]+/gi) || [];
+  for (const u of m){ try{ const url = new URL(u); if (url.hostname.toLowerCase().endsWith('tiktok.com')) return url; }catch{} }
+  return null;
+}
+const isFull = u => /\/(video|photo)\//.test(u.pathname);
+const ownerOf = u => (u.pathname.split('/').find(p => p.startsWith('@')) || '').slice(1) || null;
+const norm = s => String(s).trim().replace(/^@+|@+$/g,'').toLowerCase();
+const fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+let ctrl = null;
+async function fetchComments(){
+  $('home-err').classList.add('hidden');
+  if (!token){ return homeErr('Előbb add meg az Apify API tokent a beállításokban (fogaskerék ikon, jobb felül).'); }
+  const url = extractLink($('link').value);
+  if (!url) return homeErr('Nem találtam érvényes TikTok linket. Másold be a videó linkjét (pl. https://www.tiktok.com/@nev/video/123…).');
+  const link = isFull(url) ? 'https://www.tiktok.com' + url.pathname : url.href;
+  const owner = ownerOf(url);
+  ctrl = new AbortController();
+  const signal = ctrl.signal;
+  setLoading(true, 'Kommentek lekérése indul…');
+  let runId = null;
+  try{
+    const started = (await apify('acts/' + ACTOR + '/runs', {method:'POST', signal, body:{postURLs:[link], commentsPerPost:rules.max, maxRepliesPerComment: rules.replies ? 50 : 0}})).data;
+    runId = started.id;
+    setStatus('Lekérés elindult az Apify-on…');
+    let run = started;
+    const t0 = Date.now(), deadline = t0 + 15*60*1000;
+    const runLink = 'https://console.apify.com/view/runs/' + run.id;
+    $('run-link').href = runLink; $('run-link').classList.remove('hidden');
+    const labels = {READY:'várakozik az indulásra', RUNNING:'fut', SUCCEEDED:'kész'};
+    let got = 0;
+    while (!['SUCCEEDED','FAILED','ABORTED','TIMED-OUT'].includes(run.status)){
+      if (Date.now() > deadline) throw new Error('A lekérés túl sokáig tartott. Próbáld kevesebb kommenttel.');
+      run = (await apify('actor-runs/' + run.id + '?waitForFinish=5', {signal})).data;
+      try{
+        const ds = await apify('datasets/' + run.defaultDatasetId, {signal});
+        got = ds.data?.itemCount || 0;
+      }catch(e){ if (e.name === 'AbortError') throw e; }
+      const sec = Math.round((Date.now() - t0) / 1000), el = Math.floor(sec/60) + ':' + String(sec%60).padStart(2,'0');
+      setStatus((got > 0 ? got + ' komment lekérve' : 'Apify: ' + (labels[run.status] || run.status)) + ' · ' + el + (run.statusMessage ? ' · ' + run.statusMessage : ''));
+    }
+    if (run.status !== 'SUCCEEDED') throw new Error('Az Apify lekérés nem sikerült (' + run.status + '). ' + (run.statusMessage || ''));
+    setStatus('Kommentek feldolgozása…');
+    const items = await apify('datasets/' + run.defaultDatasetId + '/items?clean=true&format=json', {signal});
+    const comments = items.filter(i => !i.errorCode && i.uniqueId);
+    if (!comments.length){
+      const f = items.find(i => i.errorCode);
+      if (f){
+        if (f.errorCode === 'POST_NOT_FOUND_OR_PRIVATE') throw new Error('A videó nem található, vagy privát. Ellenőrizd a linket.');
+        if (f.errorCode === 'INVALID_URLS' || f.errorCode === 'INVALID_INPUT') throw new Error('A link nem érvényes TikTok videó link.');
+        throw new Error('A TikTok lekérés hibát adott: ' + (f.error || f.errorCode));
+      }
+      throw new Error('Ehhez a videóhoz nem érkezett komment (vagy a kommentelés ki van kapcsolva).');
+    }
+    const parts = build(comments, owner);
+    if (!parts.length) throw new Error(comments.length + ' kommentet találtam, de egyik sem felel meg a szabályoknak.');
+    openSession({link, participants: parts, total: comments.length, demo:false});
+  }catch(e){
+    if (e.name === 'AbortError'){
+      if (runId) fetch(API + 'actor-runs/' + runId + '/abort', {method:'POST', headers:{Authorization:'Bearer '+token}}).catch(()=>{});
+    } else homeErr(e.message);
+  }finally{ setLoading(false); ctrl = null; $('run-link').classList.add('hidden'); }
+}
+function homeErr(m){ $('home-err').textContent = m; $('home-err').classList.remove('hidden'); }
+function setStatus(t){ $('status-text').textContent = t; }
+function setLoading(on, t){ $('loading').classList.toggle('hidden', !on); $('fetch').disabled = on; if (t) setStatus(t); }
+$('fetch').onclick = fetchComments;
+$('cancel').onclick = () => ctrl?.abort();
+$('paste').onclick = async () => { try{ $('link').value = await navigator.clipboard.readText(); }catch{ $('link').focus(); homeErr('A böngésző nem engedte a beillesztést. Nyomd hosszan a mezőt, és válaszd a Beillesztést.'); } };
+
+function build(comments, owner){
+  const excluded = new Set(rules.excluded.split(/[,;\s]+/).map(norm).filter(Boolean));
+  const kw = fold(rules.keyword.trim());
+  const ownerKey = owner ? norm(owner) : null;
+  const out = [], idx = {};
+  comments.forEach((c, i) => {
+    const key = norm(c.uniqueId);
+    if (!key || excluded.has(key)) return;
+    if (rules.owner && ownerKey && key === ownerKey) return;
+    const text = c.text || '';
+    if (kw && !fold(text).includes(kw)) return;
+    if (rules.unique){
+      if (key in idx){ out[idx[key]].count++; return; }
+      idx[key] = out.length;
+      out.push({id:key, key, name:c.uniqueId, avatar:c.avatarThumbnail || '', text, count:1});
+    } else out.push({id:(c.cid || key) + '-' + i, key, name:c.uniqueId, avatar:c.avatarThumbnail || '', text, count:1});
+  });
+  return out;
+}
+
+/* ---------- Demó ---------- */
+$('demo').onclick = () => {
+  const names = ['bogi.vlog','marci_gamer','lili.art','kovacs.peti','zsofi_cooks','dani.fit','nora.travels','bence.music','anna_reads','gergo.cars','reka.style','tomi_drone','eszter.makeup','adam.codes','vivi_dance','balazs.foto','luca.pets','mate.skate','hanna_bakes','levi.science','dora.garden','krisz.memes','petra.yoga','aron.films','fanni.nails','milan.chess','boglarka.diy','oliver.hiking','emma_sings','dominik.tech','sara.coffee','patrik.lifts','zoe.draws','botond.fishing','kitti.shop','noel.beats'];
+  const texts = ['Benne vagyok! 🙏','Nagyon szeretném megnyerni! 😍','Szuper nyereményjáték!','Hajrá mindenkinek! 🍀','Már követlek is ❤️','Remélem most szerencsém lesz!','Megjelöltem a barátnőmet is 💕','Imádom a videóidat!','Én is játszom! 🔥'];
+  const parts = names.map((n,i) => ({id:n, key:n, name:n, avatar:'https://i.pravatar.cc/240?img=' + (i % 70 + 1), text:texts[i % texts.length], count:1}));
+  openSession({link:'https://www.tiktok.com/@demo/video/0000000000', participants:parts, total:parts.length, demo:true});
+};
+
+/* ---------- Profilkép ---------- */
+const palettes = [['#26f5ed','#8040fa'],['#ff2b66','#8040fa'],['#ffd14d','#ff2b66'],['#8040fa','#26f5ed'],['#ff9500','#ff2b66'],['#30b0c7','#0a84ff']];
+function palFor(name){ let h = 0; for (const ch of name) h = (h * 31 + ch.codePointAt(0)) & 0x7fffffff; return palettes[h % palettes.length]; }
+const initials = name => (name.replace(/[^\p{L}\p{N}]/gu,'').slice(0,2) || '?').toUpperCase();
+function avatar(p, size){
+  const [a,b] = palFor(p.name);
+  const ini = esc(initials(p.name));
+  const img = p.avatar ? `<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" loading="eager" onerror="this.remove()">` : '';
+  return `<span class="av" style="width:${size}px;height:${size}px;font-size:${size*.38}px;background:linear-gradient(135deg,${a},${b})">${ini}${img}</span>`;
+}
+
+/* ---------- Résztvevők ---------- */
+let session = null, out = new Set();
+function openSession(s){
+  session = s; out = new Set(); prevWinners = [];
+  $('search').value = '';
+  $('demo-note').classList.toggle('hidden', !s.demo);
+  s.participants.slice(0, 120).forEach(p => { if (p.avatar){ const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = p.avatar; } });
+  renderParticipants();
+  show('participants');
+}
+function renderParticipants(){
+  const q = fold($('search').value.trim());
+  const list = session.participants.filter(p => !q || fold(p.name).includes(q) || fold(p.text).includes(q));
+  $('s-count').textContent = session.participants.length - out.size;
+  $('s-comments').textContent = session.total;
+  $('s-out').textContent = out.size;
+  const shown = list.slice(0, 400);
+  $('plist').innerHTML = shown.map(p => `<button class="p${out.has(p.id) ? ' out' : ''}" data-id="${esc(p.id)}">${avatar(p, 46)}<span style="flex:1;min-width:0"><b>@${esc(p.name)}</b><small>${esc(p.text)}${p.count > 1 ? ' · ' + p.count + ' komment' : ''}</small></span></button>`).join('')
+    + (list.length > shown.length ? `<p class="note">…és még ${list.length - shown.length} fő. Keress rá a névre.</p>` : '');
+}
+$('search').addEventListener('input', renderParticipants);
+$('plist').addEventListener('click', e => {
+  const b = e.target.closest('.p'); if (!b) return;
+  const id = b.dataset.id; out.has(id) ? out.delete(id) : out.add(id);
+  renderParticipants();
+});
+$('to-draw').onclick = () => {
+  if (session.participants.length - out.size < 1) return;
+  prepareDraw(); show('draw');
+};
+
+/* ---------- Véletlen (kriptográfiai, egyenletes) ---------- */
+function randInt(n){
+  const lim = Math.floor(0x100000000 / n) * n, a = new Uint32Array(1);
+  do crypto.getRandomValues(a); while (a[0] >= lim);
+  return a[0] % n;
+}
+const pick = arr => arr[randInt(arr.length)];
+
+/* ---------- Hang ---------- */
+let ac = null;
+function audio(){ if (!ac){ try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch{} } if (ac?.state === 'suspended') ac.resume(); return ac; }
+function tone(freq, dur, type='sine', vol=.2, when=0){
+  const a = ac; if (!a) return;
+  const t = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(a.destination); if (rec.dest) g.connect(rec.dest);
+  o.start(t); o.stop(t + dur + .02);
+}
+const tick = () => { tone(1800, .03, 'square', .06); if (navigator.vibrate) navigator.vibrate(4); };
+const beep = high => tone(high ? 1320 : 660, high ? .35 : .18, 'triangle', .25);
+function fanfare(){ [523,659,784,1047,784,1047].forEach((f,i) => tone(f, i === 5 ? .9 : .22, 'triangle', .22, i * .14)); [262,330,392].forEach(f => tone(f, 1.4, 'sine', .08, .7)); }
+
+/* ---------- Pörgetés ---------- */
+const STRIP = 76, WIN = 68, START = 2;
+let strip = [], winner = null, prevWinners = [], spinning = false, pos = START, rh = 84;
+const pool = () => { const taken = new Set(prevWinners.map(p => p.key)); return session.participants.filter(p => !out.has(p.id) && !taken.has(p.key)); };
+function makeStrip(win, src){
+  const others = src.filter(p => p.key !== win?.key), fill = others.length ? others : src, res = [];
+  for (let i = 0; i < STRIP; i++){
+    if (i === WIN && win){ res.push(win); continue; }
+    let p = pick(fill);
+    if (fill.length > 1 && res.length && res[res.length-1].key === p.key) p = pick(fill);
+    res.push(p);
+  }
+  return res;
+}
+function renderStrip(){
+  rh = Math.round(Math.min(96, Math.max(66, innerWidth * .2)));
+  $('reel').style.setProperty('--rh', rh + 'px');
+  $('strip').innerHTML = strip.map((p,i) => `<div class="rr${winner && i === WIN ? ' win' : ''}">${avatar(p, Math.round(rh*.66))}<span style="flex:1;min-width:0"><b>@${esc(p.name)}</b><small>${esc(p.text)}</small></span></div>`).join('');
+  rows = [...$('strip').children];
+  place(pos, 0);
+}
+let rows = [];
+function place(p, speed){
+  pos = p;
+  $('strip').style.transform = `translateY(${rh*2 - p*rh}px)`;
+  $('strip').style.filter = speed > 4 ? `blur(${Math.min(speed/14, 2.2)}px)` : 'none';
+  const lo = Math.max(0, Math.floor(p) - 4), hi = Math.min(rows.length, Math.ceil(p) + 5);
+  for (let i = lo; i < hi; i++){
+    const d = Math.abs(i - p), f = Math.max(0, 1 - d);
+    rows[i].style.transform = `scale(${1 + .07*f})`;
+    rows[i].style.opacity = 1 - Math.min(d, 2.6) * .25;
+  }
+}
+function prepareDraw(){
+  winner = null; spinning = false;
+  const pl = pool();
+  strip = makeStrip(null, pl); pos = START;
+  $('frame').classList.remove('glow');
+  $('winner').classList.add('hidden');
+  $('after').classList.add('hidden');
+  $('draw-actions').classList.remove('hidden');
+  $('pool').textContent = pl.length + ' résztvevő' + (prevWinners.length ? ' · korábbi nyertes kizárva: ' + prevWinners.map(p => '@' + p.name).join(', ') : '');
+  renderStrip();
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function countdown(){
+  const c = $('count'); c.classList.remove('hidden');
+  for (const n of [3,2,1]){ rec.phase = 'count'; rec.count = n; rec.countAt = performance.now(); c.textContent = n; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); beep(false); await sleep(850); }
+  c.classList.add('hidden'); rec.phase = 'spin'; beep(true);
+}
+function spinTo(target, dur){
+  return new Promise(done => {
+    const from = pos, t0 = performance.now(); let last = Math.round(from);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) dur = 1.5;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / (dur * 1000));
+      const p = from + (target - from) * (1 - (1 - t) ** 3);
+      const speed = Math.abs(target - from) * 3 * (1 - t) ** 2 / dur;
+      place(p, speed);
+      const idx = Math.round(p); if (idx !== last){ last = idx; tick(); }
+      t < 1 ? requestAnimationFrame(step) : done();
+    };
+    requestAnimationFrame(step);
+  });
+}
+let wake = null;
+$('spin').onclick = async () => {
+  if (spinning) return;
+  const pl = pool(); if (!pl.length) return;
+  audio(); spinning = true;
+  try{ wake = await navigator.wakeLock?.request('screen'); }catch{}
+  $('draw-actions').classList.add('hidden');
+  $('draw-back').disabled = true;
+  const chosen = pick(pl);
+  strip = makeStrip(chosen, pl); pos = START; renderStrip();
+  $('vidbox').classList.add('hidden');
+  strip.forEach(recImg);
+  const recording = recStart(pl.length, prevWinners.length > 0);
+  if (recording) await sleep(400);
+  await countdown();
+  await spinTo(WIN, 9.5);
+  await sleep(350);
+  winner = chosen;
+  rows[WIN].classList.add('win');
+  $('frame').classList.add('glow');
+  rec.phase = 'win'; rec.winner = chosen; rec.revealAt = performance.now(); recBurst();
+  fanfare(); confetti();
+  if (navigator.vibrate) navigator.vibrate([40,60,80]);
+  const w = $('winner');
+  w.innerHTML = `<div class="ring">${avatar(chosen, 176)}</div><div class="tag">${prevWinners.length ? 'Pótnyertes' : 'A nyertes'}</div><h2>@${esc(chosen.name)}</h2>${chosen.text ? `<q>${esc(chosen.text)}</q>` : ''}`;
+  w.classList.remove('hidden','in'); void w.offsetWidth; w.classList.add('in');
+  w.scrollIntoView({behavior:'smooth', block:'center'});
+  const hid = String(Date.now());
+  const hist = store.get('history', []);
+  hist.unshift({id:hid, date:Date.now(), link:session.link, count:pl.length, name:chosen.name, text:chosen.text, avatar:chosen.avatar, redraw:prevWinners.length > 0, demo:session.demo});
+  store.set('history', hist.slice(0, 200));
+  if (recording){
+    await sleep(5000);
+    $('rec-status').textContent = 'Videó mentése…'; $('rec-status').classList.remove('hidden');
+    const blob = await recStop();
+    $('rec-status').classList.add('hidden');
+    if (blob && blob.size > 1000){
+      lastVideo = {blob, name:'sorsolas-' + chosen.name.replace(/[^\w.-]+/g,'_') + '.' + (blob.type.includes('mp4') ? 'mp4' : 'webm')};
+      $('vid').src = URL.createObjectURL(blob);
+      $('vid-note').textContent = saveHint();
+      $('vidbox').classList.remove('hidden');
+      try{ await idb.put(hid, lastVideo); const h2 = store.get('history', []); const r = h2.find(x => x.id === hid); if (r){ r.video = true; store.set('history', h2); } }catch{}
+    }
+  } else await sleep(2500);
+  spinning = false; $('draw-back').disabled = false;
+  wake?.release?.().catch(()=>{}); wake = null;
+  $('redraw').classList.toggle('hidden', !pool().some(p => p.key !== chosen.key));
+  $('after').classList.remove('hidden');
+};
+$('redraw').onclick = () => { prevWinners.push(winner); prepareDraw(); scrollTo({top:0, behavior:'smooth'}); };
+$('new-draw').onclick = () => { stack = ['home']; show('home', false); };
+$('copy-win').onclick = async e => {
+  try{ await navigator.clipboard.writeText('A nyertes: @' + winner.name); e.target.textContent = '✓ Kimásolva'; }
+  catch{ e.target.textContent = '@' + winner.name; }
+  setTimeout(() => e.target.textContent = 'Nyertes másolása', 2000);
+};
+addEventListener('resize', () => { if ($('v-draw').classList.contains('hidden') || spinning) return; renderStrip(); });
+
+/* ---------- Videó (vászonra rajzolt sorsolás + MediaRecorder) ---------- */
+const VW = 720, VH = 1280;
+const rec = {on: store.get('recordVideo', true), cv:null, cx:null, mr:null, chunks:[], dest:null, raf:0, phase:'idle', count:0, countAt:0, revealAt:0, winner:null, pool:0, redraw:false, bits:[], imgs:new Map()};
+let lastVideo = null;
+const canRecord = () => { try{ return !!(window.MediaRecorder && HTMLCanvasElement.prototype.captureStream); }catch{ return false; } };
+$('rec-on').checked = rec.on;
+$('rec-on').addEventListener('change', e => { rec.on = e.target.checked; store.set('recordVideo', rec.on); });
+if (!canRecord()) $('rec-support').classList.remove('hidden');
+function recImg(p){
+  if (!p.avatar) return null;
+  if (!rec.imgs.has(p.avatar)){
+    rec.imgs.set(p.avatar, null);
+    const i = new Image(); i.crossOrigin = 'anonymous'; i.referrerPolicy = 'no-referrer';
+    i.onload = () => rec.imgs.set(p.avatar, i); i.src = p.avatar;
+  }
+  return rec.imgs.get(p.avatar);
+}
+function recMime(){
+  for (const m of ['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])
+    if (MediaRecorder.isTypeSupported?.(m)) return m;
+  return '';
+}
+function recStart(n, redraw){
+  if (!rec.on || !canRecord()) return false;
+  try{
+    if (!rec.cv){
+      rec.cv = document.createElement('canvas'); rec.cv.width = VW; rec.cv.height = VH;
+      rec.cv.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-2';
+      document.body.appendChild(rec.cv); rec.cx = rec.cv.getContext('2d');
+    }
+    Object.assign(rec, {phase:'spin', pool:n, redraw, winner:null, bits:[]});
+    cancelAnimationFrame(rec.raf);
+    const loop = now => { recFrame(now); rec.raf = requestAnimationFrame(loop); };
+    recFrame(performance.now());
+    rec.raf = requestAnimationFrame(loop);
+    const stream = rec.cv.captureStream(30);
+    const a = audio();
+    if (a && a.createMediaStreamDestination){ rec.dest = rec.dest || a.createMediaStreamDestination(); rec.dest.stream.getAudioTracks().forEach(t => stream.addTrack(t)); }
+    const mime = recMime(), opts = {videoBitsPerSecond: 5e6};
+    if (mime) opts.mimeType = mime;
+    let mr;
+    try{ mr = new MediaRecorder(stream, opts); }
+    catch{ mr = new MediaRecorder(new MediaStream(stream.getVideoTracks()), mime ? {mimeType: mime} : {}); }
+    rec.chunks = [];
+    mr.ondataavailable = e => { if (e.data && e.data.size) rec.chunks.push(e.data); };
+    mr.start(1000);
+    rec.mr = mr;
+    return true;
+  }catch(e){ console.warn('A videófelvétel nem indult el', e); cancelAnimationFrame(rec.raf); return false; }
+}
+function recStop(){
+  return new Promise(res => {
+    const mr = rec.mr;
+    if (!mr || mr.state === 'inactive'){ cancelAnimationFrame(rec.raf); return res(null); }
+    mr.onstop = () => { cancelAnimationFrame(rec.raf); rec.mr = null; rec.phase = 'idle'; res(new Blob(rec.chunks, {type: mr.mimeType || 'video/mp4'})); };
+    try{ mr.requestData(); }catch{}
+    mr.stop();
+  });
+}
+function recBurst(){
+  const cols = ['#26f5ed','#8040fa','#ff2b66','#ffd14d','#ffffff'];
+  rec.bits = Array.from({length:220}, () => ({x:VW/2, y:VH*.42, vx:(Math.random()-.5)*26, vy:-Math.random()*26-6, r:Math.random()*12+8, c:cols[Math.random()*5|0], a:Math.random()*6, va:(Math.random()-.5)*.4}));
+}
+function rrect(cx, x, y, w, h, r){
+  cx.beginPath(); cx.moveTo(x+r, y); cx.arcTo(x+w, y, x+w, y+h, r); cx.arcTo(x+w, y+h, x, y+h, r); cx.arcTo(x, y+h, x, y, r); cx.arcTo(x, y, x+w, y, r); cx.closePath();
+}
+function fit(cx, text, max){
+  if (cx.measureText(text).width <= max) return text;
+  let t = text; while (t.length > 1 && cx.measureText(t + '…').width > max) t = t.slice(0, -1);
+  return t + '…';
+}
+const FONT = 'Nunito, ui-rounded, system-ui, sans-serif';
+function canvasAvatar(cx, p, x, y, s){
+  cx.save(); cx.beginPath(); cx.arc(x, y, s/2, 0, Math.PI*2); cx.clip();
+  const img = recImg(p);
+  if (img){ const k = Math.max(s/img.width, s/img.height); cx.drawImage(img, x - img.width*k/2, y - img.height*k/2, img.width*k, img.height*k); }
+  else {
+    const [a,b] = palFor(p.name), g = cx.createLinearGradient(x-s/2, y-s/2, x+s/2, y+s/2);
+    g.addColorStop(0,a); g.addColorStop(1,b); cx.fillStyle = g; cx.fillRect(x-s/2, y-s/2, s, s);
+    cx.fillStyle = '#fff'; cx.font = `900 ${s*.38}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.fillText(initials(p.name), x, y + s*.03);
+  }
+  cx.restore();
+}
+function grad(cx, x0, x1, gold){
+  const g = cx.createLinearGradient(x0, 0, x1, 0);
+  (gold ? ['#ffed99','#ffd14d','#ff9933'] : ['#26f5ed','#8040fa','#ff2b66']).forEach((c,i,a) => g.addColorStop(i/(a.length-1), c));
+  return g;
+}
+function blob(cx, x, y, r, col){
+  const g = cx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(9,9,19,0)');
+  cx.fillStyle = g; cx.fillRect(x-r, y-r, r*2, r*2);
+}
+function recFrame(now){
+  const cx = rec.cx, t = now / 1000;
+  cx.globalAlpha = 1; cx.fillStyle = '#090913'; cx.fillRect(0, 0, VW, VH);
+  blob(cx, 150 + Math.cos(t*.21)*90, 200 + Math.sin(t*.17)*120, 480, 'rgba(128,64,250,.5)');
+  blob(cx, 600 + Math.sin(t*.19)*90, 1050 + Math.cos(t*.23)*120, 460, 'rgba(255,43,102,.35)');
+  blob(cx, 360 + Math.cos(t*.13+1)*140, 640 + Math.sin(t*.11+2)*200, 420, 'rgba(38,245,237,.22)');
+  // cím
+  cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
+  cx.font = `900 58px ${FONT}`; cx.fillStyle = grad(cx, 140, 580); cx.fillText('Kommentsorsoló', VW/2, 120);
+  cx.font = `700 28px ${FONT}`; cx.fillStyle = 'rgba(255,255,255,.65)';
+  cx.fillText(rec.pool + ' résztvevő' + (rec.redraw ? ' · pótnyertes sorsolása' : ''), VW/2, 168);
+  // szalag
+  const R = 150, top = 230, H = R*5, X = 40, W = VW - 80, mid = top + H/2;
+  rrect(cx, X, top, W, H, 44); cx.fillStyle = 'rgba(0,0,0,.42)'; cx.fill(); cx.strokeStyle = 'rgba(255,255,255,.12)'; cx.lineWidth = 2; cx.stroke();
+  cx.save(); rrect(cx, X, top, W, H, 44); cx.clip();
+  for (let i = Math.max(0, Math.floor(pos) - 3); i <= Math.min(strip.length - 1, Math.ceil(pos) + 3); i++){
+    const p = strip[i], y = mid + (i - pos) * R, d = Math.abs(i - pos), f = Math.max(0, 1 - d);
+    const e = Math.abs(y - mid) / (H/2), edge = e < .56 ? 1 : Math.max(0, (1 - e) / .44);
+    cx.globalAlpha = (1 - Math.min(d, 2.6) * .25) * edge;
+    cx.save(); cx.translate(VW/2, y); const sc = 1 + .07*f; cx.scale(sc, sc);
+    const win = rec.phase === 'win' && i === WIN;
+    canvasAvatar(cx, p, -VW/2 + 120, 0, 100);
+    cx.beginPath(); cx.arc(-VW/2 + 120, 0, 51, 0, Math.PI*2); cx.lineWidth = win ? 5 : 3; cx.strokeStyle = win ? '#ffd14d' : `rgba(255,255,255,${.2 + .5*f})`; cx.stroke();
+    cx.textAlign = 'left'; cx.textBaseline = 'middle';
+    cx.font = `900 40px ${FONT}`; cx.fillStyle = win ? '#ffd14d' : '#fff';
+    cx.fillText(fit(cx, '@' + p.name, 420), -VW/2 + 196, p.text ? -18 : 0);
+    if (p.text){ cx.font = `600 25px ${FONT}`; cx.fillStyle = 'rgba(255,255,255,.6)'; cx.fillText(fit(cx, p.text, 420), -VW/2 + 196, 24); }
+    cx.restore();
+  }
+  cx.restore(); cx.globalAlpha = 1;
+  // kijelölő keret
+  const gold = rec.phase === 'win';
+  cx.save(); rrect(cx, 54, mid - R/2 - 8, VW - 108, R + 16, 32);
+  cx.fillStyle = gold ? 'rgba(255,255,255,.1)' : 'rgba(255,255,255,.05)'; cx.fill();
+  cx.shadowColor = gold ? 'rgba(255,209,77,.9)' : 'rgba(38,245,237,.8)'; cx.shadowBlur = 26;
+  cx.lineWidth = gold ? 7 : 5; cx.strokeStyle = grad(cx, 54, VW - 54, gold); cx.stroke(); cx.restore();
+  cx.fillStyle = '#26f5ed'; cx.beginPath(); cx.moveTo(30, mid - 20); cx.lineTo(56, mid); cx.lineTo(30, mid + 20); cx.fill();
+  cx.fillStyle = '#ff2b66'; cx.beginPath(); cx.moveTo(VW - 30, mid - 20); cx.lineTo(VW - 56, mid); cx.lineTo(VW - 30, mid + 20); cx.fill();
+  // visszaszámlálás
+  if (rec.phase === 'count'){
+    const k = (now - rec.countAt) / 850, sc = k < .25 ? .3 + k/.25*.85 : 1.15 - (k - .25)*.2, al = k < .25 ? k/.25 : Math.max(0, 1 - (k - .25)/.75);
+    cx.save(); cx.globalAlpha = al; cx.translate(VW/2, mid); cx.scale(sc, sc);
+    cx.font = `900 300px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = grad(cx, -120, 120);
+    cx.shadowColor = 'rgba(128,64,250,.8)'; cx.shadowBlur = 40; cx.fillText(rec.count, 0, 10); cx.restore();
+  }
+  // nyertes
+  if (rec.phase === 'win' && rec.winner){
+    const k = Math.min(1, (now - rec.revealAt) / 650), e = 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2, w = rec.winner;
+    cx.save(); cx.globalAlpha = k * .78; cx.fillStyle = '#090913'; cx.fillRect(0, 0, VW, VH); cx.restore();
+    cx.save(); cx.globalAlpha = k; cx.translate(VW/2, 560); cx.scale(.6 + .4*e, .6 + .4*e);
+    const ring = cx.createConicGradient ? cx.createConicGradient(t * 2, 0, 0) : grad(cx, -170, 170);
+    if (cx.createConicGradient) ['#26f5ed','#8040fa','#ff2b66','#ffd14d','#26f5ed'].forEach((c,i) => ring.addColorStop(i/4, c));
+    cx.shadowColor = 'rgba(255,209,77,.7)'; cx.shadowBlur = 40;
+    cx.beginPath(); cx.arc(0, 0, 175, 0, Math.PI*2); cx.fillStyle = ring; cx.fill(); cx.shadowBlur = 0;
+    cx.beginPath(); cx.arc(0, 0, 160, 0, Math.PI*2); cx.fillStyle = '#090913'; cx.fill();
+    canvasAvatar(cx, w, 0, 0, 300);
+    cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
+    cx.font = `900 34px ${FONT}`; cx.fillStyle = '#ffd14d'; cx.fillText(rec.redraw ? 'Pótnyertes' : 'A nyertes', 0, 250);
+    cx.font = `900 64px ${FONT}`; cx.fillStyle = '#fff'; cx.fillText(fit(cx, '@' + w.name, 640), 0, 330);
+    if (w.text){ cx.font = `italic 600 30px ${FONT}`; cx.fillStyle = 'rgba(255,255,255,.7)'; cx.fillText(fit(cx, '„' + w.text + '”', 620), 0, 390); }
+    cx.restore();
+  }
+  // konfetti
+  for (const b of rec.bits){
+    b.vy += .7; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.a += b.va;
+    if (b.y > VH + 40) continue;
+    cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillStyle = b.c; cx.fillRect(-b.r/2, -b.r/4, b.r, b.r/2); cx.restore();
+  }
+  // vízjel
+  cx.font = `700 22px ${FONT}`; cx.textAlign = 'center'; cx.fillStyle = 'rgba(255,255,255,.4)';
+  cx.fillText(new Date().toLocaleString('hu-HU'), VW/2, VH - 40);
+}
+
+/* ---------- Videó mentése, tárolása ---------- */
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function saveHint(){
+  if (navigator.canShare) return isIOS ? 'A megosztás menüben válaszd a „Videó mentése” lehetőséget, és a Fotókba kerül.' : '';
+  return isIOS ? 'A videó a Fájlok app Letöltések mappájába kerül. Onnan a megosztás gombbal mentheted a Fotókba.' : 'A videó a Letöltések mappába kerül.';
+}
+async function saveVideo(v, noteEl){
+  const file = new File([v.blob], v.name, {type: v.blob.type});
+  try{
+    if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); return; }
+  }catch(e){ if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(v.blob); a.download = v.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  noteEl.textContent = saveHint();
+}
+$('save-vid').onclick = () => lastVideo && saveVideo(lastVideo, $('vid-note'));
+const idb = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('sorsolo', 1); r.onupgradeneeded = () => r.result.createObjectStore('videos'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const run = (mode, fn) => open().then(db => new Promise((res, rej) => { const tx = db.transaction('videos', mode), q = fn(tx.objectStore('videos')); tx.oncomplete = () => res(q.result); tx.onerror = () => rej(tx.error); }));
+  return {put:(k,v) => run('readwrite', s => s.put(v, k)), get:k => run('readonly', s => s.get(k)), clear:() => run('readwrite', s => s.clear())};
+})();
+let histVideo = null;
+$('hlist').addEventListener('click', async e => {
+  const b = e.target.closest('[data-vid]'); if (!b) return;
+  try{
+    const v = await idb.get(b.dataset.vid);
+    if (!v){ b.textContent = 'Nincs meg'; return; }
+    histVideo = v; $('hvid').src = URL.createObjectURL(v.blob); $('hnote').textContent = '';
+    $('hplayer').classList.remove('hidden'); scrollTo({top:0, behavior:'smooth'}); $('hvid').play().catch(()=>{});
+  }catch{ b.textContent = 'Nincs meg'; }
+});
+$('hsave').onclick = () => histVideo && saveVideo(histVideo, $('hnote'));
+
+/* ---------- Konfetti ---------- */
+function confetti(){
+  const cv = $('confetti'), cx = cv.getContext('2d'), dpr = devicePixelRatio || 1;
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cx.scale(dpr, dpr);
+  const cols = ['#26f5ed','#8040fa','#ff2b66','#ffd14d','#ffffff'];
+  const bits = Array.from({length:180}, () => ({x:innerWidth/2, y:innerHeight*.45, vx:(Math.random()-.5)*16, vy:-Math.random()*16-4, r:Math.random()*6+4, c:cols[Math.random()*5|0], a:Math.random()*6, va:(Math.random()-.5)*.4}));
+  const t0 = performance.now();
+  const f = now => {
+    cx.clearRect(0,0,innerWidth,innerHeight);
+    for (const b of bits){ b.vy += .35; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.a += b.va;
+      cx.save(); cx.translate(b.x,b.y); cx.rotate(b.a); cx.fillStyle = b.c; cx.fillRect(-b.r/2,-b.r/4,b.r,b.r/2); cx.restore(); }
+    now - t0 < 4500 ? requestAnimationFrame(f) : cx.clearRect(0,0,innerWidth,innerHeight);
+  };
+  requestAnimationFrame(f);
+}
+
+/* ---------- Előzmények ---------- */
+function renderHistory(){
+  const h = store.get('history', []);
+  $('hlist').innerHTML = h.length ? h.map(r => `<div class="h">${avatar({name:r.name, avatar:r.avatar}, 48)}<div><b>@${esc(r.name)}${r.redraw ? ' · pótnyertes' : ''}${r.demo ? ' · demó' : ''}</b><small>${esc(new Date(r.date).toLocaleString('hu-HU'))} · ${r.count} résztvevő</small><small>${esc(r.link.replace(/^https:\/\/(www\.)?/,''))}</small></div>${r.video ? `<button class="btn2" style="width:auto;margin:0;padding:0 16px" data-vid="${esc(r.id)}">▶ Videó</button>` : ''}</div>`).join('')
+    : '<p class="note" style="margin:0">Még nincs sorsolás.</p>';
+}
+$('clear-history').onclick = e => {
+  if (e.target.dataset.sure){ store.set('history', []); idb.clear().catch(()=>{}); $('hplayer').classList.add('hidden'); renderHistory(); e.target.textContent = 'Előzmények törlése'; delete e.target.dataset.sure; return; }
+  e.target.dataset.sure = 1; e.target.textContent = 'Biztosan törlöd? Koppints újra';
+  setTimeout(() => { delete e.target.dataset.sure; e.target.textContent = 'Előzmények törlése'; }, 3000);
+};
+}
+</script>
+</body>
+</html>
