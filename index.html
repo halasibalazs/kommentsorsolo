@@ -173,10 +173,18 @@ video{width:100%;max-height:70vh;border-radius:20px;background:#000;display:bloc
   <header><button class="back" data-back>‹ Vissza</button><h1 style="text-align:right">Beállítások</h1></header>
   <div class="card">
     <h3>Apify API token</h3>
-    <p class="note">A kommenteket az Apify <i>TikTok Comments Scraper</i> szolgáltatása kéri le. A tokent itt találod: <a href="https://console.apify.com/settings/integrations" target="_blank" rel="noopener">console.apify.com › Settings › API &amp; Integrations</a>. Csak ezen a telefonon, a böngészőben tárolódik.</p>
+    <p class="note">A kommenteket az Apify kéri le. A tokent itt találod: <a href="https://console.apify.com/settings/integrations" target="_blank" rel="noopener">console.apify.com › Settings › API &amp; Integrations</a>. Csak ezen a telefonon, a böngészőben tárolódik.</p>
     <input type="password" id="token" placeholder="apify_api_…" autocapitalize="off" autocorrect="off" spellcheck="false">
     <button class="btn2" id="save-token">Mentés és ellenőrzés</button>
     <p class="note" id="token-msg"></p>
+  </div>
+  <div class="card">
+    <h3>Lekérési mód</h3>
+    <select id="engine">
+      <option value="fast">Gyors (profilképek nélkül, monogrammal)</option>
+      <option value="classic">Lassú, de profilképekkel</option>
+    </select>
+    <p class="note" style="margin:8px 0 0">A gyors mód egy jóval gyorsabb Apify-szolgáltatást használ, de az nem adja vissza a profilképeket. A lassú mód a profilképeket is hozza, de már kevés kommentnél is 1–2 percig tart.</p>
   </div>
   <div class="card">
     <h3>Videó a sorsolásról</h3>
@@ -291,7 +299,22 @@ $('save-token').onclick = async () => {
 
 /* ---------- Apify ---------- */
 const API = 'https://api.apify.com/v2/';
-const ACTOR = 'clockworks~tiktok-comments-scraper';
+const ENGINES = {
+  fast: {
+    actor: 'automly~tiktok-comments-scraper',
+    input: link => ({videoUrls:[link], maxCommentsPerVideo:rules.max, includeReplies:rules.replies, maxRepliesPerComment: rules.replies ? 50 : 0}),
+    map: i => ({uniqueId: i.authorUsername || i.uniqueId, avatarThumbnail: i.authorAvatar || i.authorAvatarUrl || i.avatarUrl || '', text: i.text, cid: i.commentId, errorCode: i.errorCode, error: i.error})
+  },
+  classic: {
+    actor: 'clockworks~tiktok-comments-scraper',
+    input: link => ({postURLs:[link], commentsPerPost:rules.max, maxRepliesPerComment: rules.replies ? 50 : 0}),
+    map: i => i
+  }
+};
+let engine = store.get('engine', 'fast');
+if (!ENGINES[engine]) engine = 'fast';
+$('engine').value = engine;
+$('engine').addEventListener('change', e => { engine = e.target.value; store.set('engine', engine); });
 async function apify(path, {method='GET', body, signal} = {}){
   let res;
   try{
@@ -333,7 +356,8 @@ async function fetchComments(){
   setLoading(true, 'Kommentek lekérése indul…');
   let runId = null;
   try{
-    const started = (await apify('acts/' + ACTOR + '/runs', {method:'POST', signal, body:{postURLs:[link], commentsPerPost:rules.max, maxRepliesPerComment: rules.replies ? 50 : 0}})).data;
+    const E = ENGINES[engine];
+    const started = (await apify('acts/' + E.actor + '/runs', {method:'POST', signal, body:E.input(link)})).data;
     runId = started.id;
     setStatus('Lekérés elindult az Apify-on…');
     let run = started;
@@ -355,7 +379,7 @@ async function fetchComments(){
     if (run.status !== 'SUCCEEDED') throw new Error('Az Apify lekérés nem sikerült (' + run.status + '). ' + (run.statusMessage || ''));
     setStatus('Kommentek feldolgozása…');
     const items = await apify('datasets/' + run.defaultDatasetId + '/items?clean=true&format=json', {signal});
-    const comments = items.filter(i => !i.errorCode && i.uniqueId);
+    const comments = items.map(E.map).filter(i => !i.errorCode && i.uniqueId);
     if (!comments.length){
       const f = items.find(i => i.errorCode);
       if (f){
