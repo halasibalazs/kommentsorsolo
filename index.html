@@ -302,7 +302,7 @@ const API = 'https://api.apify.com/v2/';
 const ENGINES = {
   fast: {
     actor: 'automly~tiktok-comments-scraper',
-    input: link => ({videoUrls:[link], maxCommentsPerVideo:rules.max, includeReplies:rules.replies, maxRepliesPerComment: rules.replies ? 50 : 0}),
+    input: link => Object.assign({videoUrls:[link], maxCommentsPerVideo:rules.max, includeReplies:rules.replies}, rules.replies ? {maxRepliesPerComment:50} : {}),
     map: i => ({uniqueId: i.authorUsername || i.uniqueId, avatarThumbnail: i.authorAvatar || i.authorAvatarUrl || i.avatarUrl || '', text: i.text, cid: i.commentId, errorCode: i.errorCode, error: i.error})
   },
   classic: {
@@ -350,7 +350,7 @@ async function fetchComments(){
   const url = extractLink($('link').value);
   if (!url) return homeErr('Nem találtam érvényes TikTok linket. Másold be a videó linkjét (pl. https://www.tiktok.com/@nev/video/123…).');
   const link = isFull(url) ? 'https://www.tiktok.com' + url.pathname : url.href;
-  const owner = ownerOf(url);
+  let owner = ownerOf(url);
   ctrl = new AbortController();
   const signal = ctrl.signal;
   setLoading(true, 'Kommentek lekérése indul…');
@@ -388,6 +388,10 @@ async function fetchComments(){
         throw new Error('A TikTok lekérés hibát adott: ' + (f.error || f.errorCode));
       }
       throw new Error('Ehhez a videóhoz nem érkezett komment (vagy a kommentelés ki van kapcsolva).');
+    }
+    if (!owner){
+      const vu = items.map(i => i.videoUrl || i.videoWebUrl).find(Boolean);
+      try{ if (vu) owner = ownerOf(new URL(vu)); }catch{}
     }
     const parts = build(comments, owner);
     if (!parts.length) throw new Error(comments.length + ' kommentet találtam, de egyik sem felel meg a szabályoknak.');
